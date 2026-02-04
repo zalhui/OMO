@@ -1,42 +1,3 @@
-print("=" * 40)
-print("ЗАДАЧА 1")
-print("=" * 40)
-
-# Вводим размеры матрицы
-m = int(input("Введите количество строк m: "))
-n = int(input("Введите количество столбцов n: "))
-
-# Создаем исходный массив
-original_matrix = []
-print("Введите элементы матрицы построчно:")
-for i in range(m):
-    row = list(map(int, input(f"Строка {i+1} ({n} чисел через пробел): ").split()))
-    if len(row) != n:
-        print(f"Ошибка: нужно ввести ровно {n} чисел!")
-        exit()
-    original_matrix.append(row)
-
-# Создаем новый массив
-new_matrix = []
-for i in range(m):
-    new_row = []
-    for j in range(n):
-        if original_matrix[i][j] > 0:
-            new_row.append(1)
-        else:
-            new_row.append(0)
-    new_matrix.append(new_row)
-
-# Выводим результаты
-print("\nИсходный массив:")
-for row in original_matrix:
-    print(row)
-
-print("\nНовый массив (положительные -> 1, остальные -> 0):")
-for row in new_matrix:
-    print(row)
-
-print("\n" + "=" * 40)
 print("ЗАДАЧА 2")
 print("=" * 40)
 
@@ -94,33 +55,3 @@ if is_magic:
     print(f"\nМатрица ЯВЛЯЕТСЯ магическим квадратом (сумма = {magic_sum})")
 else:
     print("\nМатрица НЕ является магическим квадратом")
-
-print("\n" + "=" * 40)
-print("ЗАДАЧА 3")
-print("=" * 40)
-
-n = int(input("Введите количество строк n: "))
-m = int(input("Введите количество столбцов m: "))
-
-matrix = []
-print("Введите элементы матрицы построчно:")
-for i in range(n):
-    row = list(map(int, input(f"Строка {i+1} ({m} чисел через пробел): ").split()))
-    if len(row) != m:
-        print(f"Ошибка: нужно ввести ровно {m} чисел!")
-        exit()
-    matrix.append(row)
-
-print("\nИсходная матрица:")
-for row in matrix:
-    print(row)
-
-# Сортируем каждую строку
-sorted_matrix = []
-for row in matrix:
-    sorted_row = sorted(row)
-    sorted_matrix.append(sorted_row)
-
-print("\nМатрица с отсортированными строками:")
-for row in sorted_matrix:
-    print(row)
